@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة قانون الري المصري | الدليل التوعوي لقانون 147 لسنة 2021</title>
+    <!-- تحميل خط Cairo العربي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تخصيص إعدادات Tailwind لدعم الألوان والخطوط المطلوبة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        nile: {
+                            DEFAULT: '#0F4C81',
+                            dark: '#0A355C',
+                            light: '#E6F0F8'
+                        },
+                        agri: {
+                            DEFAULT: '#2E7D32',
+                            dark: '#1B5E20',
+                            light: '#E8F5E9'
+                        },
+                        alertRed: {
+                            DEFAULT: '#C62828',
+                            light: '#FFEBEE'
+                        },
+                        alertOrange: {
+                            DEFAULT: '#EF6C00',
+                            light: '#FFF3E0'
+                        },
+                        surface: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        /* تحسين شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F4C81;
+        }
+        /* تأثير حركي ناعم للبطاقات */
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 76, 129, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nile selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار (Logo) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-nile to-nile-dark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- أيقونة تجمع بين قطرة الماء والميزان القانوني -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" class="fill-sky-300/30"/>
+                            <path d="M8 14h8"/>
+                            <path d="M12 10v8"/>
+                            <path d="M9 18h6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold text-nile leading-tight">بوابة الري القانونية</span>
+                        <span class="block text-xs text-slate-500 font-medium">قانون 147 لسنة 2021 ولائحته التنفيذية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لأجهزة الكمبيوتر -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm lg:text-base font-semibold text-slate-700">
+                    <a href="#home" class="hover:text-nile transition-colors py-2">الرئيسية</a>
+                    <a href="#chapters" class="hover:text-nile transition-colors py-2">أبواب القانون</a>
+                    <a href="#violations" class="hover:text-alertRed transition-colors py-2 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-alertRed animate-pulse"></span>
+                        المخالفات والعقوبات
+                    </a>
+                    <a href="#licensing" class="hover:text-agri transition-colors py-2">دليل التراخيص</a>
+                    <a href="#consultation" class="hover:text-nile transition-colors py-2">اسأل مستشارك</a>
+                </nav>
+
+                <!-- زر إجراء سريع + زر القائمة للهاتف -->
+                <div class="flex items-center gap-3">
+                    <a href="#consultation" class="hidden sm:inline-flex items-center gap-2 bg-agri hover:bg-agri-dark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                        <span>اطلب استشارة</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-nile-light hover:text-nile">الرئيسية</a>
+            <a href="#chapters" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-nile-light hover:text-nile">أبواب القانون العشرة</a>
+            <a href="#violations" class="mobile-link block px-4 py-3 rounded-xl font-bold text-alertRed hover:bg-alertRed-light">المخالفات والعقوبات</a>
+            <a href="#licensing" class="mobile-link block px-4 py-3 rounded-xl font-bold text-agri hover:bg-agri-light">دليل التراخيص</a>
+            <a href="#consultation" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-nile-light hover:text-nile">اسأل مستشارك والأسئلة الشائعة</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الافتتاحي (Hero Section) مع البحث الذكي ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-nile-dark via-nile to-[#165d99] text-white pt-12 pb-20 lg:pt-16 lg:pb-24">
+        <!-- خلفية زخرفية هندسية خفيفة -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="waves" width="80" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 20 Q 20 5, 40 20 T 80 20" fill="none" stroke="white" stroke-width="2"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#waves)"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- شارة تعريفية -->
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>مُحدّث وفق اللائحة التنفيذية رقم 81 لسنة 2023</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-snug sm:leading-tight mb-5">
+                فهم قانون الموارد المائية والري
+                <span class="text-sky-300 block sm:inline">رقم 147 لسنة 2021..</span>
+                ببساطة ووضوح
+            </h1>
+
+            <p class="text-base sm:text-lg text-sky-100 max-w-3xl mx-auto leading-relaxed mb-8">
+                منصتك التوعوية والاستشارية الشاملة لتبسيط مواد القانون، معرفة شروط استخراج تراخيص الآبار وآلات الرفع، وتجنب المخالفات والغرامات القانونية.
+            </p>
+
+            <!-- شريط البحث الذكي الفوري (Live Search) -->
+            <div class="max-w-2xl mx-auto relative">
+                <div class="relative flex items-center bg-white rounded-2xl shadow-2xl p-1.5 sm:p-2 border-2 border-transparent focus-within:border-sky-300 transition-all">
+                    <div class="pr-3 pl-2 text-slate-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="liveSearchInput" 
+                        autocomplete="off"
+                        placeholder="ابحث برقم المادة أو الكلمة (مثال: بئر، آلة رفع، تعدي، مادة 38، غرامة)..." 
+                        class="w-full py-3 px-2 text-slate-800 placeholder-slate-400 text-sm sm:text-base font-medium focus:outline-none bg-transparent"
+                    >
+                    <button id="clearSearchBtn" class="hidden text-slate-400 hover:text-slate-600 px-3 py-1 text-sm font-bold">مسح</button>
+                </div>
+
+                <!-- كلمات بحث مقترحة سريعة -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs sm:text-sm">
+                    <span class="text-sky-200 font-medium">الأكثر بحثاً:</span>
+                    <button type="button" class="quick-search-tag bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg transition-colors" data-query="بئر">حفر بئر جوفي</button>
+                    <button type="button" class="quick-search-tag bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg transition-colors" data-query="آلة رفع">آلة رفع مياه</button>
+                    <button type="button" class="quick-search-tag bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg transition-colors" data-query="تعدي">التعدي والردم</button>
+                    <button type="button" class="quick-search-tag bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg transition-colors" data-query="مادة 38">مادة 38</button>
+                    <button type="button" class="quick-search-tag bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg transition-colors" data-query="الأرز">زراعة الأرز</button>
+                </div>
+
+                <!-- حاوية نتائج البحث الفوري -->
+                <div id="searchResultsDropdown" class="hidden text-right mt-3 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 max-h-96 overflow-y-auto divide-y divide-slate-100 z-30 relative">
+                    <!-- يتم ملؤها ديناميكياً عبر JS -->
+                </div>
+            </div>
+
+            <!-- أزرار التوجيه السريع -->
+            <div class="flex flex-wrap justify-center gap-4 mt-9">
+                <a href="#chapters" class="inline-flex items-center gap-2 bg-white text-nile hover:bg-sky-50 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>تصفح أبواب القانون العشرة</span>
+                </a>
+                <a href="#violations" class="inline-flex items-center gap-2 bg-alertRed hover:bg-red-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>اعرف المخالفات والعقوبات</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات سريعة عن القانون -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 bg-white rounded-2xl shadow-md border border-slate-100 p-4 sm:p-6 text-center">
+            <div class="p-2">
+                <div class="text-2xl sm:text-3xl font-extrabold text-nile">10 أبواب</div>
+                <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">هيكل القانون الكامل</div>
+            </div>
+            <div class="p-2 border-r border-slate-100">
+                <div class="text-2xl sm:text-3xl font-extrabold text-agri">131 مادة</div>
+                <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">تنظم الموارد المائية</div>
+            </div>
+            <div class="p-2 md:border-r border-slate-100">
+                <div class="text-2xl sm:text-3xl font-extrabold text-alertOrange">قرار 81</div>
+                <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">اللائحة التنفيذية 2023</div>
+            </div>
+            <div class="p-2 border-r border-slate-100">
+                <div class="text-2xl sm:text-3xl font-extrabold text-alertRed">حماية كاملة</div>
+                <div class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">للنيل والمجاري المائية</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. مستكشف أبواب القانون العشرة (Interactive Law Explorer) ==================== -->
+    <section id="chapters" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block bg-nile-light text-nile font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">الشرح المبسط للقانون</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">أبواب قانون الموارد المائية والري العشرة</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                اختر أي باب من أبواب القانون للاطلاع على أبرز مواده مشروحة بلغة بسيطة، مع مقارنة النص القانوني الرسمي وضوابط اللائحة التنفيذية.
+            </p>
+        </div>
+
+        <!-- شبكة بطاقات الأبواب العشرة -->
+        <div id="chaptersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد البطاقات العشر برمجياً لضمان النظافة وسهولة التفاعل -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. دليل المخالفات والعقوبات (Violations & Penalties Matrix) ==================== -->
+    <section id="violations" class="py-16 sm:py-20 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 bg-alertRed-light text-alertRed font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>تنبيهات قانونية هامة</span>
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">دليل المخالفات والعقوبات في قانون الري</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    تعرف على الأفعال المحظورة قانوناً والعقوبات المقررة في الباب العاشر من القانون رقم 147 لسنة 2021 لتجنب المساءلة القانونية أو الإزالة الإدارية الفورية.
+                </p>
+            </div>
+
+            <!-- أزرار تصفية المخالفات (Filter Tabs) -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="violationFilters">
+                <button type="button" data-filter="all" class="filter-btn active bg-nile text-white font-bold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all">الكل</button>
+                <button type="button" data-filter="encroachment" class="filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-bold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all">التعديات والردم</button>
+                <button type="button" data-filter="wells" class="filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-bold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all">الآبار الجوفية</button>
+                <button type="button" data-filter="pumps" class="filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-bold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all">آلات الرفع والمياه</button>
+                <button type="button" data-filter="pollution" class="filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-bold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all">تلويث المجاري المائية</button>
+            </div>
+
+            <!-- شبكة بطاقات المخالفات -->
+            <div id="violationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات برمجياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. قسم رحلة استخراج الترخيص (Interactive Licensing Guide) ==================== -->
+    <section id="licensing" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="inline-block bg-agri-light text-agri font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">إجراءات قانونية ميسرة</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">دليل رحلة استخراج التراخيص</h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                اختر نوع الترخيص المطلوب لمعرفة المستندات، الجهة المختصة، والضوابط الفنية وفق اللائحة التنفيذية (قرار 81 لسنة 2023).
+            </p>
+        </div>
+
+        <!-- أزرار اختيار نوع الترخيص -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8" id="licenseSelector">
+            <button type="button" data-license="pump" class="license-tab active flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-agri bg-agri text-white font-bold text-sm sm:text-base shadow-md transition-all">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>ترخيص آلة رفع مياه</span>
+            </button>
+            <button type="button" data-license="well" class="license-tab flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-agri/50 font-bold text-sm sm:text-base transition-all">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                <span>ترخيص حفر بئر جوفي</span>
+            </button>
+            <button type="button" data-license="nile" class="license-tab flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-agri/50 font-bold text-sm sm:text-base transition-all">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <span>ترخيص عمل على مجرى النيل</span>
+            </button>
+        </div>
+
+        <!-- بطاقة عرض تفاصيل الترخيص المختار -->
+        <div id="licenseDetailsCard" class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 lg:p-10">
+            <!-- يتم تحديث المحتوى ديناميكياً -->
+        </div>
+    </section>
+
+    <!-- ==================== 6. قسم الاستشارات والأسئلة الشائعة (Consultation & FAQ) ==================== -->
+    <section id="consultation" class="py-16 sm:py-20 bg-nile-light/60 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- العمود الأيمن: نموذج اسأل مستشارك القانوني والفني -->
+                <div class="lg:col-span-6 bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nile-light text-nile flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">اسأل مستشارك القانوني والفني</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">احصل على توجيه مبدئي فوري حول حالتك وفق القانون</p>
+                        </div>
+                    </div>
+
+                    <form id="consultationForm" class="space-y-4 mt-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="userName" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم بالكامل <span class="text-alertRed">*</span></label>
+                                <input type="text" id="userName" required placeholder="أدخل اسمك..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nile focus:ring-2 focus:ring-nile/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="userRole" class="block text-sm font-bold text-slate-700 mb-1.5">الصفة <span class="text-alertRed">*</span></label>
+                                <select id="userRole" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nile focus:ring-2 focus:ring-nile/20 outline-none text-sm bg-white">
+                                    <option value="مزارع / منتفع">مزارع / منتفع</option>
+                                    <option value="مهندس / استشاري">مهندس / استشاري</option>
+                                    <option value="مستثمر زراعي / صناعي">مستثمر زراعي / صناعي</option>
+                                    <option value="مواطن / باحث قانوني">مواطن / باحث قانوني</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiryType" class="block text-sm font-bold text-slate-700 mb-1.5">موضوع الاستشارة <span class="text-alertRed">*</span></label>
+                            <select id="inquiryType" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nile focus:ring-2 focus:ring-nile/20 outline-none text-sm bg-white">
+                                <option value="pump">ترخيص آلة رفع مياه أو مأخذ</option>
+                                <option value="well">ترخيص أو تقنين بئر مياه جوفية</option>
+                                <option value="violation">محضر مخالفة أو قرار إزالة قائم</option>
+                                <option value="haram">استفسار عن حدود حرم النيل أو الترعة</option>
+                                <option value="general">استفسار قانوني عام</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="questionText" class="block text-sm font-bold text-slate-700 mb-1.5">تفاصيل الحالة أو السؤال <span class="text-alertRed">*</span></label>
+                            <textarea id="questionText" rows="4" required placeholder="اشرح استفسارك باختصار (مثلاً: لدي أرض زراعية وأرغب في نقل رخصة ماكينة الري باسم الورثة...)..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nile focus:ring-2 focus:ring-nile/20 outline-none text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-nile hover:bg-nile-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                            <span>إرسال الاستشارة والحصول على توجيه</span>
+                            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
+
+                    <!-- رسالة الاستجابة الفورية الذكية -->
+                    <div id="consultationResponse" class="hidden mt-6 p-5 rounded-2xl bg-agri-light border border-agri/30 text-slate-800">
+                        <!-- يتم ملؤها عند إرسال النموذج -->
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: الأسئلة الشائعة التفاعلية (Accordion) -->
+                <div class="lg:col-span-6">
+                    <div class="mb-6">
+                        <span class="inline-block bg-white text-nile font-bold text-xs px-3.5 py-1 rounded-full shadow-sm mb-2">إجابات سريعة</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">الأسئلة الأكثر تداولاً حول قانون الري</h3>
+                    </div>
+
+                    <div class="space-y-3" id="faqAccordion">
+                        <!-- يتم توليد الأسئلة الشائعة برمجياً -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. تذييل الصفحة (Footer) ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+                <!-- عن البوابة -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-nile flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">بوابة الري القانونية</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        منصة توعوية واستشارية متخصصة في تبسيط أحكام قانون الموارد المائية والري المصري رقم 147 لسنة 2021 ولائحته التنفيذية رقم 81 لسنة 2023 للمزارعين والمهندسين والمستثمرين.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">أقسام البوابة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#chapters" class="hover:text-sky-400 transition-colors">أبواب قانون 147 لسنة 2021</a></li>
+                        <li><a href="#violations" class="hover:text-sky-400 transition-colors">جدول المخالفات والعقوبات</a></li>
+                        <li><a href="#licensing" class="hover:text-sky-400 transition-colors">دليل استخراج التراخيص</a></li>
+                        <li><a href="#consultation" class="hover:text-sky-400 transition-colors">الأسئلة الشائعة والاستشارات</a></li>
+                    </ul>
+                </div>
+
+                <!-- المراجع التشريعية -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">المراجع التشريعية المعتمدة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-2">
+                            <span class="text-sky-400 font-bold">•</span>
+                            <span>قانون الموارد المائية والري رقم 147 لسنة 2021 (الجريدة الرسمية - العدد 41 مكرر ج).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sky-400 font-bold">•</span>
+                            <span>اللائحة التنفيذية الصادرة بقرار رئيس مجلس الوزراء رقم 81 لسنة 2023.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- إخلاء المسؤولية القانوني -->
+            <div class="mt-8 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong class="text-amber-400">تنبيه وإخلاء مسؤولية قانوني:</strong>
+                المعلومات والشروحات الواردة في هذه البوابة مُعدة لأغراض التوعية والتبسيط المعرفي فقط، ولا تُغني بأي حال من الأحوال عن الرجوع إلى النص الرسمي المنشور بالجريدة الرسمية أو مراجعة الإدارة العامة المختصة بوزارة الموارد المائية والري للبت في الحالات الفردية.
+            </div>
+
+            <div class="mt-6 text-center text-xs text-slate-500">
+                © 2026 بوابة قانون الري المصري - جميع الحقوق محفوظة لأغراض التوعية القانونية.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 8. النافذة المنبثقة لعرض تفاصيل الباب والمواد (Interactive Law Modal) ==================== -->
+    <div id="lawModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+        <!-- خلفية معتمة -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all my-8">
+                <!-- رأس النافذة -->
+                <div class="bg-gradient-to-l from-nile-dark to-nile text-white px-6 py-5 flex items-start justify-between gap-4">
+                    <div>
+                        <span id="modalChapterBadge" class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full mb-1.5">الباب الأول</span>
+                        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold leading-snug">عنوان الباب</h3>
+                    </div>
+                    <button id="closeModalBtn" aria-label="إغلاق" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- محتوى النافذة -->
+                <div class="p-5 sm:p-7 max-h-[78vh] overflow-y-auto">
+                    <!-- اختيار المادة داخل الباب (إذا كان هناك أكثر من مادة معروضة) -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold text-slate-500 mb-2">اختر المادة المراد استعراضها في هذا الباب:</label>
+                        <div id="modalArticlesSelector" class="flex flex-wrap gap-2">
+                            <!-- أزرار المواد -->
+                        </div>
+                    </div>
+
+                    <!-- التبويبات الثلاثة للمادة المختارة -->
+                    <div class="border-b border-slate-200 mb-5">
+                        <nav class="flex gap-2 sm:gap-4 -mb-px overflow-x-auto" aria-label="Tabs">
+                            <button type="button" data-tab="simple" class="modal-tab-btn active whitespace-nowrap py-3 px-4 border-b-2 border-nile text-nile font-bold text-sm sm:text-base flex items-center gap-2">
+                                <span>1. الشرح المبسط</span>
+                            </button>
+                            <button type="button" data-tab="official" class="modal-tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-sm sm:text-base flex items-center gap-2">
+                                <span>2. النص القانوني</span>
+                            </button>
+                            <button type="button" data-tab="executive" class="modal-tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-bold text-sm sm:text-base flex items-center gap-2">
+                                <span>3. اللائحة التنفيذية (81 لسنة 2023)</span>
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- منطقة عرض محتوى التبويب -->
+                    <div id="modalTabContent" class="min-h-[220px] leading-relaxed">
+                        <!-- يتم حقن المحتوى هنا -->
+                    </div>
+                </div>
+
+                <!-- تذييل النافذة -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs text-slate-500 font-medium">قانون الموارد المائية والري رقم 147 لسنة 2021</span>
+                    <button type="button" id="closeModalFooterBtn" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors">إغلاق النافذة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 9. البيانات والمنطق التفاعلي (JavaScript) ==================== -->
+    <script>
+        // 1. قاعدة بيانات أبواب القانون العشرة وموادها المبسطة والرسمية والتنفيذية
+        const lawChapters = [
+            {
+                id: 1,
+                number: "الباب الأول",
+                title: "التعريفات والأملاك العامة ذات الصلة بالري",
+                summary: "يحدد بدقة ما يُعد من الأملاك العامة للدولة (نهر النيل، الترع، المصارف، الجسور، مخرات السيول) وحدود حرم كل منها.",
+                articlesRange: "المواد 1 - 7",
+                articles: [
+                    {
+                        num: "مادة 2",
+                        name: "الأملاك العامة ذات الصلة بالري",
+                        simple: "يوضح هذا النص أن مجرى نهر النيل وجسوره، والترع والمصارف العامة، والمنشآت المائية (كالقناطر والسدود)، ومخرات السيول، كلها أملاك عامة للدولة لا يجوز تملكها بوضع اليد أو التعدي عليها بأي شكل، ويُحدد لكل منها منطقة أمان تسمى (حرم المجرى).",
+                        example: "إذا كانت أرضك الزراعية مجاورة لترعة عامة، فإن المسافة المحددة كحرم للترعة وجسرها تظل ملكاً عاماً للدولة لتطهير الترعة وصيانتها، ولا يجوز البناء أو الزراعة الدائمة بداخلها.",
+                        official: "تُعد من الأملاك العامة ذات الصلة بالموارد المائية والري: مجرى نهر النيل وجسوره، والرياحات والترع العامة والمصارف العامة، والمنشآت الخاصة بموازنة مياه الري والصرف أو وقاية الأراضي والمدن من طغيان المياه أو التآكل، والأراضي التي تنزع ملكيتها للمنفعة العامة لأغراض الري والصرف.",
+                        executive: "تحدد اللائحة التنفيذية (قرار 81 لسنة 2023) عرض حرم الترع والمصارف بحسب تصنيفها وزمامها، وتلزم الإدارات العامة للري بوضع علامات تحديد واضحة للأملاك العامة على الطبيعة."
+                    },
+                    {
+                        num: "مادة 5",
+                        name: "تحديد حرم نهر النيل",
+                        simple: "يحدد القانون المنطقة المحيطة بمجرى نهر النيل (المنطقة المقيدة والمنطقة المحظورة) لحماية مجرى النهر من التآكل أو التلوث أو التعدي، ويمنع إقامة أي منشآت ثابتة داخل المنطقة المحظورة.",
+                        example: "لا يُسمح ببناء أسوار خرسانية أو مبانٍ سكنية على شاطئ النيل مباشرة داخل خط التهذيب والمنطقة المحظورة، بينما يمكن في المنطقة المقيدة الحصول على ترخيص مسبق لأعمال محددة لا تضر بالمجرى.",
+                        official: "يحظر إجراء أي عمل خاص داخل حدود الأملاك العامة ذات الصلة بالموارد المائية والري أو إحداث تعديل أو ترميم فيها إلا بترخيص من الوزارة طبقاً للشروط التي تحددها اللائحة التنفيذية.",
+                        executive: "تشترط اللائحة تقديم رسومات هندسية معتمدة ودراسات هيدروليكية عند طلب ترخيص أي منشأ في المنطقة المقيدة للنهر، مع سداد تأمين ومقابل انتفاع سنوي."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                number: "الباب الثاني",
+                title: "حقوق الانتفاع والملكية الخاصة (المساقي والمصارف)",
+                summary: "ينظم حقوق الارتفاق بالري والصرف بين الجيران، وصيانة المساقي والمصارف الخاصة، وتطهيرها لضمان وصول المياه للجميع.",
+                articlesRange: "المواد 8 - 22",
+                articles: [
+                    {
+                        num: "مادة 11",
+                        name: "حق المجرى والمسيل بين الجيران",
+                        simple: "لكل مالك أرض زراعية الحق في مرور مياه الري لأرضه أو صرف المياه الزائدة منها عبر أرض جاره إذا لم يكن هناك طريق آخر، بشرط عدم الإضرار بأرض الجار ودفع تعويض عادل له إن لزم الأمر.",
+                        example: "إذا كانت أرضك محبوسة عن الترعة ولا تصلها المياه إلا عبر مسقى تمر بأرض جارك، يحميك القانون ويمنع جارك من ردم المسقى أو منع المياه عنك.",
+                        official: "الأراضي التي تنتفع بمسقى واحدة أو مصرف واحد تكون مملوكة ملكية شائعة لملاك هذه الأراضي، ويلتزم المنتفعون بتطهيرها وصيانتها وإزالة ما يعترض سير المياه بها.",
+                        executive: "في حالة تقاعس المنتفعين عن تطهير المسقى الخاصة، يحق للإدارة العامة للري بعد إنذارهم تنفيذ التطهير على نفقتهم وتحصيل التكاليف بالطرق الإدارية."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                number: "الباب الثالث",
+                title: "توزيع المياه وروابط مستخدمي المياه",
+                summary: "ينظم جداول المناوبات وتوزيع الحصص المائية، ويفعّل دور روابط مستخدمي المياه، ويشجع التحول لنظم الري الحديث.",
+                articlesRange: "المواد 23 - 37",
+                articles: [
+                    {
+                        num: "مادة 28",
+                        name: "روابط مستخدمي المياه",
+                        simple: "يشجع القانون المزارعين على تكوين روابط منتخبة فيما بينهم لإدارة وتشغيل وصيانة المساقي ونظم الري على المستوى المحلي بالتنسيق مع مهندسي الري، لضمان عدالة توزيع المياه.",
+                        example: "يمكن لمزارعي زمام مسقى واحدة تشكيل رابطة معتمدة تتولى تنظيم أدوار الري وحل الخلافات الودية وتنسيق الصيانة مع هندسة الري.",
+                        official: "تُنشأ بقرار من الوزير روابط لمستخدمي المياه على مستوى المساقي أو الترع الفرعية أو الآبار الجوفية، وتكون لها الشخصية الاعتبارية وتهدف إلى المشاركة في إدارة وتشغيل وصيانة نظم الري.",
+                        executive: "تحدد اللائحة التنفيذية النظام الأساسي لروابط مستخدمي المياه، وشروط العضوية، وكيفية انتخاب مجلس إدارتها ومواردها المالية."
+                    },
+                    {
+                        num: "مادة 33",
+                        name: "الالتزام بنظم الري الحديث",
+                        simple: "يُلزم القانون الأراضي الجديدة والمستصلحة باستخدام نظم الري الحديث (كالرش والتنقيط) لترشيد استهلاك المياه، ويحظر ريها بالغمر، كما يمنح تيسيرات للتحول للري الحديث في الأراضي القديمة.",
+                        example: "أي مزرعة في الأراضي الصحراوية أو الجديدة يجب أن تعتمد على الري بالتنقيط أو الرش المحوري، ولا يُسمح فيها بالري بالغمر نهائياً.",
+                        official: "يلتزم ملاك وحائزو الأراضي الجديدة باستخدام نظم الري الحديث، ويحظر عليهم استخدام الري بالغمر، كما تضع الوزارة خطة للتحول التدريجي لنظم الري الحديث في الأراضي القديمة.",
+                        executive: "تحدد اللائحة المواصفات الفنية لنظم الري الحديث المعتمدة وآليات متابعة الالتزام بها."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                number: "الباب الرابع",
+                title: "آلات الرفع ومآخذ المياه",
+                summary: "يضع الضوابط الكاملة لترخيص طلمبات وماكينات رفع المياه، وفتحات الري، وحظر إقامة أي مأخذ بدون ترخيص مسبق.",
+                articlesRange: "المواد 38 - 49",
+                articles: [
+                    {
+                        num: "مادة 38",
+                        name: "حظر إقامة آلات رفع المياه بدون ترخيص",
+                        simple: "لا يجوز لأي شخص تركيب أو تشغيل ماكينة ري (طلمبة رفع مياه ثابتة أو متنقلة) على ترعة عامة أو مصرف أو نهر النيل إلا بعد الحصول على ترخيص رسمي من الإدارة العامة للري يحدد قدرة الماكينة وكمية المياه.",
+                        example: "قبل شراء وتركيب طلمبة رفع مياه لأرضك، يجب التقدم لهندسة الري للحصول على ترخيص يحدد قطر الماسورة وقدرة الماكينة حتى لا تتعرض للغرامة أو الضبط.",
+                        official: "لا يجوز بغير ترخيص من الوزارة إقامة أو تشغيل أي آلة رفع ثابتة أو متحركة تدار بإحدى الطرق الآلية أو غيرها لرفع المياه أو صرفها على مجرى نهر النيل أو الترع العامة أو المصارف العامة أو الخزانات.",
+                        executive: "يسري الترخيص لمدة 5 سنوات قابلة للتجديد، وتحدد اللائحة رسوم الترخيص وفق قدرة الآلة بالحصان، مع إعفاء الآلات ذات القدرات الصغيرة المخصصة للأراضي الزراعية المحدودة من بعض الرسوم."
+                    },
+                    {
+                        num: "مادة 43",
+                        name: "نقل ملكية رخصة آلة الرفع",
+                        simple: "في حالة بيع الأرض الزراعية أو وفاة صاحب الرخصة، يجب على المالك الجديد أو الورثة التقدم بطلب لنقل الرخصة بأسمائهم خلال مدة محددة لتظل الرخصة سارية وقانونية.",
+                        example: "إذا اشتريت أرضاً زراعية وبها ماكينة ري مرخصة باسم البائع، توجه للإدارة العامة للري بعقد الملكية لنقل الترخيص باسمك.",
+                        official: "إذا انتقلت ملكية الأرض أو آلة الرفع المرخص بها أو آلت بالميراث، وجب على المالك الجديد أو الورثة إخطار الإدارة العامة المختصة خلال ستة أشهر لتعديل الترخيص.",
+                        executive: "يتطلب تعديل الترخيص تقديم مستند الملكية أو إعلام الوراثة وسداد رسم المعاينة المقرر."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                number: "الباب الخامس",
+                title: "الري والصرف في الأراضي الجديدة",
+                summary: "ينظم مصادر المياه للأراضي المستصلحة، وضوابط إعادة استخدام مياه الصرف الزراعي المعالجة، ومنع التوسع العشوائي.",
+                articlesRange: "المواد 50 - 59",
+                articles: [
+                    {
+                        num: "مادة 52",
+                        name: "حظر تخصيص أراضٍ جديدة دون توافر مصدر مائي",
+                        simple: "يمنع القانون أي جهة أو فرد من استصلاح أو زراعة أراضٍ جديدة خارج الزمام المقرر إلا بعد الحصول على موافقة مسبقة من وزارة الموارد المائية والري تؤكد وجود مصدر مائي مستدام لها.",
+                        example: "لا يجوز التوسع في زراعة أراضٍ صحراوية اعتماداً على مياه الترع المخصصة للأراضي القديمة، بل يجب وجود ترخيص مائي مستقل.",
+                        official: "يحظر تخصيص أي أراضٍ للتوسع الزراعي الأفقي الجديد أو إقامة مشروعات عليها إلا بعد أخذ موافقة الوزارة للتأكد من توافر مصدر مائي مناسب لها.",
+                        executive: "تلتزم الجهة طالبة التخصيص بتقديم دراسة متكاملة عن المقنن المائي ونوع المحاصيل ونظام الري الحديث المستخدم."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                number: "الباب السادس",
+                title: "المياه الجوفية",
+                summary: "ينظم حفر الآبار الجوفية، ويشترط الترخيص المسبق، ويفرض تركيب عدادات لقياس السحب، ويحظر الحفر العشوائي.",
+                articlesRange: "المواد 60 - 73",
+                articles: [
+                    {
+                        num: "مادة 61",
+                        name: "ترخيص حفر الآبار الجوفية",
+                        simple: "يُحظر حفر أي بئر للمياه الجوفية (سطحي أو عميق) سواء للشرب أو الزراعة أو الصناعة إلا بترخيص من قطاع المياه الجوفية بوزارة الري، كما يُحظر على مقاولي الحفر العمل بدون التحقق من وجود رخصة.",
+                        example: "إذا أردت حفر بئر في مزرعتك بالوادي الجديد أو طريق مصر إسكندرية الصحراوي، يجب استخراج ترخيص الحفر أولاً، ومقاول الحفر الذي يحفر بدون رخصة يتعرض لمصادرة الحفار والغرامة.",
+                        official: "يحظر حفر أي آبار للمياه الجوفية داخل أراضي الجمهورية إلا بترخيص من الوزارة وطبقاً للشروط التي تحددها، كما يحظر على أصحاب الحفارات التعاقد على حفر آبار ما لم تكن حاصلة على ترخيص.",
+                        executive: "تحدد اللائحة مدة ترخيص البئر، وتلزم المرخص له بتركيب عداد مياه معتمد (جهاز قياس تصرف) لمراقبة كميات السحب الآمن وعدم استنزاف الخزان الجوفي."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                number: "الباب السابع",
+                title: "حماية مجرى نهر النيل وجسوره",
+                summary: "يضع قواعد صارمة لحماية مجرى نهر النيل وفرعيه دمياط ورشيد، وينظم التراخيص النهرية والمراسي والمنشآت العائمة.",
+                articlesRange: "المواد 74 - 88",
+                articles: [
+                    {
+                        num: "مادة 76",
+                        name: "حظر إقامة منشآت في مجرى النيل أو طرح النهر",
+                        simple: "يمنع القانون إقامة أي مبانٍ أو منشآت أو ردم في مجرى نهر النيل أو جُزره أو أراضي طرح النهر إلا في حالات محددة وللمنفعة العامة وبعد الحصول على ترخيص خاص من الوزارة.",
+                        example: "أي ردم بالردش أو التربة لتوسيع أرض على حساب مجرى النيل يُعد جريمة جسيمة تستوجب الإزالة الفورية على نفقة المخالف والحبس والغرامة.",
+                        official: "يحظر إقامة أي منشآت أو أعمال في مجرى نهر النيل وجسوره أو في أراضي طرح النهر أو الجزر النيلية أو إشغالها إلا بترخيص من الوزارة ووفقاً للاشتراطات التي تحددها اللائحة التنفيذية.",
+                        executive: "تراجع اللجنة العليا لتراخيص النيل الطلبات الفنية بدقة لضمان عدم التأثير على قطاع المجرى المائي أو سرعة التيار أو جودة المياه."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                number: "الباب الثامن",
+                title: "الحماية من أخطار السيول والشواطئ",
+                summary: "يحمي مخرات السيول ومنشآت الحماية، وينظم الأعمال في المناطق الساحلية وحرم الشواطئ البحرية.",
+                articlesRange: "المواد 89 - 101",
+                articles: [
+                    {
+                        num: "مادة 90",
+                        name: "حماية مخرات السيول ومنشآت الحماية",
+                        simple: "يُحظر تماماً البناء أو الزراعة أو إلقاء المخلفات داخل مخرات السيول الطبيعية أو الصناعية أو السدود المخصصة لتجميع مياه الأمطار، لأن ذلك يعرض القرى والمدن للغرق عند سقوط السيول.",
+                        example: "إقامة سور أو استراحة في مسار مخر سيل بالصعيد أو سيناء أو البحر الأحمر يُعد مخالفة جسيمة تُزال فوراً دون انتظار.",
+                        official: "يحظر إجراء أي عمل أو إقامة منشآت أو زراعات في مخرات السيول أو منشآت الحماية من أخطار السيول أو إعاقة سريان المياه بها إلا بترخيص من الوزارة في حالات الضرورة.",
+                        executive: "تتولى أجهزة الوزارة بالتنسيق مع المحافظات تطهير مخرات السيول دورياً وإزالة أي عوائق بها فوراً."
+                    },
+                    {
+                        num: "مادة 94",
+                        name: "حرم الشواطئ البحرية",
+                        simple: "يحدد القانون منطقة حظر على شواطئ البحار (بمسافة لا تقل عن 200 متر من خط الشاطئ) لحماية السواحل من النحر والتآكل، ولا يجوز إقامة منشآت ثابتة بها إلا بترخيص وموافقة اللجنة العليا للشواطئ.",
+                        example: "لا يجوز لأي قرية سياحية إقامة ألسنة بحرية أو حواجز أمواج أو منشآت داخل حرم الشاطئ دون دراسة بيئية وهيدروليكية وموافقة هيئة حماية الشواطئ.",
+                        official: "يحظر إقامة أي منشآت أو أعمال على الشواطئ البحرية لمسافة مائتي متر من خط الشاطئ إلى الداخل إلا بعد موافقة الوزارة.",
+                        executive: "تحدد اللائحة مستندات التقدم لهيئة حماية الشواطئ والدراسات المطلوبة لتقييم الأثر على حركة الرمال والتيارات البحرية."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                number: "الباب التاسع",
+                title: "الضبطية القضائية والإزالة الإدارية",
+                summary: "يمنح مهندسي الري صفة مأموري الضبط القضائي لتحرير المحاضر، وينظم إجراءات الإزالة الفورية للتعديات على نفقة المخالف.",
+                articlesRange: "المواد 102 - 110",
+                articles: [
+                    {
+                        num: "مادة 104",
+                        name: "الإزالة الفورية للتعديات على نفقة المخالف",
+                        simple: "يمنح القانون وزارة الموارد المائية والري الحق في إزالة التعديات الواقعة على نهر النيل والترع والمصارف ومخرات السيول فوراً بالطريق الإداري ودون انتظار حكم قضائي، مع إلزام المخالف بدفع تكاليف الإزالة.",
+                        example: "إذا قام شخص بردم جزء من ترعة أو بناء غرفة على جسرها، يصدر قرار إزالة إداري وتُهدم المخالفة بالمعدات فوراً ويُحاسب المخالف على تكلفة المعدات والعمالة.",
+                        official: "يكون لمهندسي الوزارة الذين يصدر بتحديدهم قرار من وزير العدل بالاتفاق مع الوزير صفة مأموري الضبط القضائي، وللوزارة إزالة أي تعدٍّ يقع على الأملاك العامة ذات الصلة بالموارد المائية والري بالطريق الإداري فوراً على نفقة المخالف.",
+                        executive: "تنظم اللائحة نموذج محضر المخالفة وإجراءات إخطار المخالف وحصر تكاليف الإزالة الإدارية لتحصيلها."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                number: "الباب العاشر",
+                title: "العقوبات والأحكام الختامية",
+                summary: "يحدد العقوبات الجنائية والغرامات المالية لكل مخالفة، ومضاعفة العقوبة عند التكرار، ومصادرة الآلات والمعدات المخالفة.",
+                articlesRange: "المواد 111 - 131",
+                articles: [
+                    {
+                        num: "مادة 113",
+                        name: "عقوبات التعدي وحفر الآبار بدون ترخيص",
+                        simple: "يفرض القانون عقوبات رادعة تصل إلى الحبس والغرامة التي قد تصل لمئات الآلاف من الجنيهات على كل من يتعدى بالبناء أو الردم على نهر النيل أو يحفر آباراً جوفية بدون ترخيص، مع مصادرة الآلات والمعدات.",
+                        example: "حفر بئر جوفي بدون ترخيص يعرض صاحبه والمقاول لغرامة مالية كبيرة ومصادرة ماكينة الحفر لصالح الوزارة.",
+                        official: "يعاقب بالحبس وبغرامة لا تقل عن خمسين ألف جنيه ولا تزيد على خمسمائة ألف جنيه أو بإحدى هاتين العقوبتين كل من يخالف أحكام المواد المتعلقة بالتعدي على مجرى النيل أو حفر الآبار الجوفية بدون ترخيص، وتضاعف العقوبة في حالة العود.",
+                        executive: "يُرفق محضر الضبط بحصر دقيق للمعدات المضبوطة وإحالتها للنيابة العامة المختصة لاتخاذ شؤونها."
+                    },
+                    {
+                        num: "مادة 118",
+                        name: "عقوبة زراعة محاصيل شرهة للمياه بالمخالفة",
+                        simple: "يعاقب القانون بغرامة مالية عن كل فدان يُزرع بمحاصيل شرهة للمياه (مثل الأرز أو الموز) في غير المناطق المصرح بها من الوزارة، بالإضافة إلى مقابل إهدار المياه.",
+                        example: "زراعة الأرز في محافظة أو زمام ترعة غير مصرح لها بزراعة الأرز يعرض المزارع لغرامة مالية عن كل فدان أو جزء من الفدان.",
+                        official: "يعاقب بغرامة لا تقل عن ثلاثة آلاف جنيه ولا تزيد على عشرة آلاف جنيه عن الفدان أو جزء من الفدان كل من يزرع محاصيل شرهة للمياه في غير المساحات والمناطق المحددة بقرار من الوزير.",
+                        executive: "تُحدد المساحات المصرح بزراعتها سنوياً بقرار وزاري مشترك بين وزارتي الري والزراعة وتُعلن في الجمعيات الزراعية وهندسات الري."
+                    }
+                ]
+            }
+        ];
+
+        // 2. قاعدة بيانات المخالفات والعقوبات
+        const violationsData = [
+            {
+                id: 1,
+                category: "encroachment",
+                categoryLabel: "التعديات والردم",
+                title: "التعدي بالبناء أو الردم على مجرى نهر النيل أو الترع",
+                legalBasis: "المادتان 76 و 113 من قانون 147 لسنة 2021",
+                penalty: "الحبس + غرامة من 50,000 إلى 500,000 جنيه + إزالة فورية على نفقة المخالف.",
+                prevention: "الالتزام بحدود الملكية الخاصة وعدم وضع أي أتربة أو مبانٍ داخل حرم النهر أو جسور الترع والمصارف."
+            },
+            {
+                id: 2,
+                category: "wells",
+                categoryLabel: "الآبار الجوفية",
+                title: "حفر بئر مياه جوفية بدون ترخيص مسبق",
+                legalBasis: "المادتان 61 و 113 من قانون 147 لسنة 2021",
+                penalty: "الحبس أو غرامة من 50,000 إلى 500,000 جنيه + مصادرة الحفار والمعدات وردم البئر.",
+                prevention: "استخراج ترخيص حفر رسمي من قطاع المياه الجوفية والتعاقد فقط مع مقاولي حفر مسجلين."
+            },
+            {
+                id: 3,
+                category: "pumps",
+                categoryLabel: "آلات الرفع والمياه",
+                title: "تركيب أو تشغيل آلة رفع مياه بدون ترخيص",
+                legalBasis: "المادتان 38 و 115 من قانون 147 لسنة 2021",
+                penalty: "غرامة مالية من 10,000 إلى 50,000 جنيه + ضبط الآلة وإلزام المخالف بإزالة المخالفة.",
+                prevention: "التقدم بطلب ترخيص آلة رفع للإدارة العامة للري والالتزام بقدرة الماكينة وقطر الماسورة المحددين."
+            },
+            {
+                id: 4,
+                category: "pollution",
+                categoryLabel: "تلويث المجاري المائية",
+                title: "إلقاء مخلفات أو صرف صحي/صناعي في المجاري المائية",
+                legalBasis: "المادتان 82 و 114 من قانون 147 لسنة 2021",
+                penalty: "الحبس وغرامة تصل إلى 200,000 جنيه + إلزام المخالف بإزالة آثار التلوث على نفقته.",
+                prevention: "عدم توصيل أي مواسير صرف صحي أو مخلفات مصانع على الترع أو المصارف أو نهر النيل."
+            },
+            {
+                id: 5,
+                category: "pumps",
+                categoryLabel: "آلات الرفع والمياه",
+                title: "زراعة الأرز أو المحاصيل الشرهة في غير المناطق المصرح بها",
+                legalBasis: "المادتان 28 و 118 من قانون 147 لسنة 2021",
+                penalty: "غرامة من 3,000 إلى 10,000 جنيه عن كل فدان أو جزء من الفدان + مقابل تبديد المياه.",
+                prevention: "مراجعة كشوف الزمامات المصرح لها بزراعة الأرز بالجمعية الزراعية وهندسة الري قبل الزراعة."
+            },
+            {
+                id: 6,
+                category: "encroachment",
+                categoryLabel: "التعديات والردم",
+                title: "التعدي على مخرات السيول أو إعاقة سريان المياه بها",
+                legalBasis: "المادتان 90 و 113 من قانون 147 لسنة 2021",
+                penalty: "الحبس وغرامة مغلظة تصل إلى 500,000 جنيه + إزالة فورية بالطريق الإداري.",
+                prevention: "التأكد من خرائط التخطيط العمراني ومخرات السيول المعتمدة قبل إقامة أي منشأة أو مزرعة."
+            }
+        ];
+
+        // 3. قاعدة بيانات دليل التراخيص
+        const licensingData = {
+            pump: {
+                title: "إجراءات ترخيص آلة رفع مياه (طلمبة ري)",
+                authority: "الإدارة العامة للري المختصة (هندسة الري التابع لها زمام الأرض)",
+                duration: "مدة سريان الترخيص: 5 سنوات قابلة للتجديد",
+                documents: [
+                    "طلب ترخيص على النموذج المعد بالإدارة العامة للري.",
+                    "صورة بطاقة الرقم القومي لمقدم الطلب.",
+                    "مستند يثبت ملكية أو حيازة الأرض الزراعية (حيازة زراعية معتمدة أو عقد مسجل).",
+                    "خريطة مساحية مبين عليها موقع الأرض ومأخذ المياه المقترح.",
+                    "بيانات آلة الرفع (القدرة بالحصان، قطر ماسورة السحب والطرد)."
+                ],
+                controls: [
+                    "الالتزام بالقدرة الحصانية وقطر الماسورة المصرح بهما في الرخصة وعدم زيادتهما.",
+                    "تركيب مصفاة على فتحة السحب وعدم إعاقة الملاحة أو تطهير الترعة.",
+                    "الالتزام بمواعيد المناوبات المقررة للترعة وعدم سحب المياه في فترات السدة الشتوية أو حظر الري."
+                ]
+            },
+            well: {
+                title: "إجراءات ترخيص حفر بئر مياه جوفية",
+                authority: "الإدارة العامة للمياه الجوفية المختصة بقطاع المياه الجوفية",
+                duration: "مدة الترخيص تحدد وفق نوع الخزان الجوفي والغرض من الاستخدام",
+                documents: [
+                    "طلب ترخيص حفر بئر جوفي مرفق به إحداثيات الموقع (GPS).",
+                    "سند ملكية الأرض أو عقد تخصيص معتمد من جهة الولاية.",
+                    "خريطة مساحية بمقياس رسم مناسب توضح موقع البئر والآبار المجاورة.",
+                    "دراسة هيدروجيولوجية (للآبار العميقة والمشروعات الاستثمارية).",
+                    "إقرار بالالتزام بنظم الري الحديث (الرش أو التنقيط) في حالة الاستخدام الزراعي."
+                ],
+                controls: [
+                    "حظر استخدام الري بالغمر نهائياً للأراضي المروية على الآبار الجوفية.",
+                    "الالتزام بتركيب عداد قياس تصرف المياه المعتمد من الوزارة على البئر.",
+                    "التعاقد مع شركة حفر معتمدة ومسجلة بوزارة الموارد المائية والري."
+                ]
+            },
+            nile: {
+                title: "إجراءات ترخيص عمل أو إشغال على مجرى نهر النيل",
+                authority: "الإدارة العامة لتطوير وحماية نهر النيل المختصة (اللجنة العليا لتراخيص النيل)",
+                duration: "ترخيص سنوي أو لمدد محددة وفق طبيعة النشاط",
+                documents: [
+                    "طلب ترخيص موضح به نوع العمل المطلوب وموقعه الدقيق على مجرى النهر.",
+                    "سند الملكية أو حق الانتفاع بالأرض المطلة على النيل.",
+                    "رسومات هندسية ومعمارية وإنشائية معتمدة من مهندس استشاري نقابي.",
+                    "دراسة هيدروليكية وتقييم أثر بيئي معتمد (للمراسي والعائمات والأعمال الكبرى).",
+                    "موافقة الجهات المعنية (البيئة، المسطحات المائية، المحافظة)."
+                ],
+                controls: [
+                    "عدم إقامة أي منشآت ثابتة داخل المنطقة المحظورة لمجرى النهر.",
+                    "عدم صرف أي مخلفات سائلة أو صلبة في مجرى النيل نهائياً.",
+                    "سداد مقابل الانتفاع والتأمين المقررين سنوياً في المواعيد القانونية."
+                ]
+            }
+        };
+
+        // 4. قاعدة بيانات الأسئلة الشائعة (FAQ)
+        const faqData = [
+            {
+                q: "ما هي حدود حرم نهر النيل والترع التي يمنع البناء فيها؟",
+                a: "يحدد القانون حرم نهر النيل بـ (المنطقة المحظورة) وتمتد لمسافة 30 متراً من خط التهذيب في المناطق الريفية (وتختلف في المناطق الحضرية والجزر)، ويحظر فيها إقامة أي مبانٍ ثابتة. أما الترع والمصارف فتحدد اللائحة التنفيذية حرمها من 2 إلى 10 أمتار حسب عرض المجرى وأهميته."
+            },
+            {
+                q: "لدي بئر جوفي قديم محفور قبل صدور قانون 147 لسنة 2021، ما موقفي القانوني؟",
+                a: "أتاح القانون واللائحة التنفيذية مهلة لتقنين أوضاع الآبار القائمة غير المرخصة بشرط التقدم بطلب للإدارة العامة للمياه الجوفية المختصة، وإجراء المعاينة الفنية للتأكد من عدم إضرار البئر بالخزان الجوفي والالتزام بتركيب عداد مياه ونظم ري حديث."
+            },
+            {
+                q: "هل يجوز توريث رخصة آلة الرفع أو نقلها لمشتري الأرض الجديد؟",
+                a: "نعم، وفقاً للمادة 43 من القانون، تنتقل الرخصة للورثة أو المالك الجديد للأرض، ولكن يجب إخطار الإدارة العامة للري المختصة خلال 6 أشهر من تاريخ الوفاة أو نقل الملكية لتعديل بيانات الترخيص."
+            },
+            {
+                q: "هل يُسمح بالري بالغمر في الأراضي الصحراوية الجديدة؟",
+                a: "لا، يحظر القانون تماماً استخدام الري بالغمر في الأراضي الجديدة والمستصلحة، ويُلزم حائزيها باستخدام نظم الري الحديث (الرش أو التنقيط) لترشيد استهلاك المياه والحفاظ على التربة."
+            },
+            {
+                q: "ماذا يحدث إذا قام جار بردم مسقى خصوصية تمر بأرضه وتروي أرضي؟",
+                a: "يُعد ذلك اعتداءً على حق الارتفاق بالري (المادة 11). يحق لك التقدم بشكوى فورية للإدارة العامة للري المختصة، حيث يقوم مهندسو الري بمعاينة المسقى وإلزام المخالف بإعادة فتحها وتطهيرها أو تنفيذ ذلك على نفقته."
+            }
+        ];
+
+        // ==================== تهيئة العناصر عند تحميل الصفحة ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChapters();
+            renderViolations('all');
+            renderLicenseDetails('pump');
+            renderFAQ();
+            setupEventListeners();
+        });
+
+        // عرض بطاقات الأبواب العشرة
+        function renderChapters() {
+            const grid = document.getElementById('chaptersGrid');
+            grid.innerHTML = lawChapters.map(ch => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-nile-light text-nile font-extrabold text-xs px-3 py-1 rounded-lg">${ch.number}</span>
+                            <span class="text-xs text-slate-400 font-semibold">${ch.articlesRange}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2.5 leading-snug">${ch.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">${ch.summary}</p>
+                    </div>
+                    <button type="button" onclick="openChapterModal(${ch.id}, 0, 'simple')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-nile text-nile hover:text-white border border-slate-200 hover:border-nile font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>عرض المواد المشروحة</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // عرض بطاقات المخالفات والعقوبات
+        function renderViolations(filter) {
+            const grid = document.getElementById('violationsGrid');
+            const filtered = filter === 'all' ? violationsData : violationsData.filter(v => v.category === filter);
+
+            grid.innerHTML = filtered.map(v => `
+                <div class="bg-white rounded-2xl border-t-4 border-t-alertRed border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-alertRed-light text-alertRed font-bold text-xs px-3 py-1 rounded-lg">${v.categoryLabel}</span>
+                            <span class="text-xs text-slate-400 font-semibold">${v.legalBasis}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-3 leading-snug">${v.title}</h3>
+                        
+                        <div class="p-3.5 rounded-xl bg-alertRed-light/60 border border-alertRed/15 mb-4">
+                            <span class="block text-xs font-extrabold text-alertRed mb-1">العقوبة القانونية المقررة:</span>
+                            <p class="text-sm font-bold text-slate-800 leading-relaxed">${v.penalty}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <span class="block text-xs font-bold text-agri mb-1">كيف تتجنب المخالفة؟</span>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${v.prevention}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // عرض تفاصيل الترخيص المختار
+        function renderLicenseDetails(type) {
+            const data = licensingData[type];
+            const card = document.getElementById('licenseDetailsCard');
+
+            card.innerHTML = `
+                <div class="border-b border-slate-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${data.title}</h3>
+                        <p class="text-sm text-agri font-bold mt-1">جهة التقديم: ${data.authority}</p>
+                    </div>
+                    <span class="inline-block bg-agri-light text-agri font-bold text-xs sm:text-sm px-4 py-2 rounded-xl self-start sm:self-center">
+                        ${data.duration}
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-base font-extrabold text-nile mb-3 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-nile-light text-nile flex items-center justify-center text-sm">1</span>
+                            <span>المستندات المطلوبة (وفق اللائحة التنفيذية)</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            ${data.documents.map(doc => `
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-agri shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <span>${doc}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <h4 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-alertOrange-light text-alertOrange flex items-center justify-center text-sm">2</span>
+                            <span>أهم الضوابط الفنية وشروط السريان</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            ${data.controls.map(ctrl => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-alertOrange shrink-0 mt-2"></span>
+                                    <span>${ctrl}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // عرض الأسئلة الشائعة (Accordion)
+        function renderFAQ() {
+            const container = document.getElementById('faqAccordion');
+            container.innerHTML = faqData.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full text-right px-5 py-4 flex items-center justify-between gap-4 font-bold text-slate-800 hover:text-nile transition-colors" data-index="${idx}">
+                        <span class="text-sm sm:text-base leading-snug">${item.q}</span>
+                        <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-4 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== إدارة النافذة المنبثقة (Modal) ====================
+        let currentModalChapter = null;
+        let currentArticleIndex = 0;
+        let currentTab = 'simple';
+
+        function openChapterModal(chapterId, articleIdx = 0, tab = 'simple') {
+            currentModalChapter = lawChapters.find(c => c.id === chapterId);
+            if (!currentModalChapter) return;
+
+            currentArticleIndex = articleIdx;
+            currentTab = tab;
+
+            document.getElementById('modalChapterBadge').textContent = `${currentModalChapter.number} (${currentModalChapter.articlesRange})`;
+            document.getElementById('modalTitle').textContent = currentModalChapter.title;
+
+            // بناء أزرار اختيار المادة داخل الباب
+            const selector = document.getElementById('modalArticlesSelector');
+            selector.innerHTML = currentModalChapter.articles.map((art, idx) => `
+                <button type="button" onclick="selectModalArticle(${idx})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${idx === currentArticleIndex ? 'bg-nile text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    ${art.num}: ${art.name}
+                </button>
+            `).join('');
+
+            updateModalTabUI();
+            document.getElementById('lawModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectModalArticle(idx) {
+            currentArticleIndex = idx;
+            openChapterModal(currentModalChapter.id, idx, currentTab);
+        }
+
+        function updateModalTabUI() {
+            // تحديث مظهر التبويبات
+            document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                const isTarget = btn.dataset.tab === currentTab;
+                btn.classList.toggle('border-nile', isTarget);
+                btn.classList.toggle('text-nile', isTarget);
+                btn.classList.toggle('border-transparent', !isTarget);
+                btn.classList.toggle('text-slate-500', !isTarget);
+            });
+
+            const article = currentModalChapter.articles[currentArticleIndex];
+            const contentArea = document.getElementById('modalTabContent');
+
+            if (currentTab === 'simple') {
+                contentArea.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-nile-light/50 border border-nile/15">
+                            <span class="inline-block text-xs font-extrabold text-nile bg-white px-3 py-1 rounded-lg mb-2 shadow-xs">المعنى المبسط (${article.num})</span>
+                            <p class="text-slate-800 text-base leading-relaxed font-medium">${article.simple}</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-agri-light/60 border border-agri/20">
+                            <span class="inline-block text-xs font-extrabold text-agri bg-white px-3 py-1 rounded-lg mb-2 shadow-xs">مثال عملي من الواقع</span>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${article.example}</p>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'official') {
+                contentArea.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold text-slate-500">النص الرسمي - قانون رقم 147 لسنة 2021</span>
+                            <span class="text-xs font-bold text-nile bg-nile-light px-3 py-1 rounded-lg">${article.num}</span>
+                        </div>
+                        <p class="text-slate-900 text-base sm:text-lg font-semibold leading-loose border-r-4 border-nile pr-4">
+                            "${article.official}"
+                        </p>
+                    </div>
+                `;
+            } else if (currentTab === 'executive') {
+                contentArea.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold text-alertOrange">اللائحة التنفيذية (قرار رئيس مجلس الوزراء 81 لسنة 2023)</span>
+                            <span class="text-xs font-bold text-slate-600 bg-white px-3 py-1 rounded-lg">مرتبط بـ ${article.num}</span>
+                        </div>
+                        <p class="text-slate-800 text-base leading-relaxed font-medium">
+                            ${article.executive}
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        function closeLawModal() {
+            document.getElementById('lawModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== إعداد مستمعي الأحداث (Event Listeners) ====================
+        function setupEventListeners() {
+            // قائمة الهاتف المحمول
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // البحث الفوري الذكي (Live Search)
+            const searchInput = document.getElementById('liveSearchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const dropdown = document.getElementById('searchResultsDropdown');
+
+            function performSearch(query) {
+                const q = query.trim().toLowerCase();
+                if (!q) {
+                    dropdown.classList.add('hidden');
+                    clearBtn.classList.add('hidden');
+                    return;
+                }
+
+                clearBtn.classList.remove('hidden');
+                const results = [];
+
+                // البحث في الأبواب والمواد
+                lawChapters.forEach(ch => {
+                    ch.articles.forEach((art, idx) => {
+                        const matchText = `${ch.number} ${ch.title} ${art.num} ${art.name} ${art.simple} ${art.official}`.toLowerCase();
+                        if (matchText.includes(q)) {
+                            results.push({
+                                type: 'مادة قانونية',
+                                badgeColor: 'bg-nile-light text-nile',
+                                title: `${art.num} - ${art.name} (${ch.number})`,
+                                desc: art.simple.substring(0, 110) + '...',
+                                action: () => openChapterModal(ch.id, idx, 'simple')
+                            });
+                        }
+                    });
+                });
+
+                // البحث في المخالفات
+                violationsData.forEach(v => {
+                    const matchText = `${v.title} ${v.penalty} ${v.legalBasis} ${v.categoryLabel}`.toLowerCase();
+                    if (matchText.includes(q)) {
+                        results.push({
+                            type: 'مخالفة وعقوبة',
+                            badgeColor: 'bg-alertRed-light text-alertRed',
+                            title: v.title,
+                            desc: v.penalty,
+                            action: () => {
+                                dropdown.classList.add('hidden');
+                                document.getElementById('violations').scrollIntoView({ behavior: 'smooth' });
+                            }
+                        });
+                    }
+                });
+
+                if (results.length === 0) {
+                    dropdown.innerHTML = `<div class="p-5 text-center text-sm text-slate-500">لم يتم العثور على نتائج مطابقة لـ "<strong>${query}</strong>". جرب كلمات مثل: بئر، آلة رفع، تعدي، الأرز.</div>`;
+                } else {
+                    dropdown.innerHTML = results.map((res, i) => `
+                        <button type="button" data-res-index="${i}" class="search-result-item w-full text-right p-4 hover:bg-slate-50 transition-colors flex flex-col gap-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-sm text-slate-900">${res.title}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md shrink-0 ${res.badgeColor}">${res.type}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 line-clamp-2">${res.desc}</p>
+                        </button>
+                    `).join('');
+
+                    document.querySelectorAll('.search-result-item').forEach((btn, i) => {
+                        btn.addEventListener('click', () => {
+                            results[i].action();
+                            dropdown.classList.add('hidden');
+                        });
+                    });
+                }
+
+                dropdown.classList.remove('hidden');
+            }
+
+            searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                performSearch('');
+                searchInput.focus();
+            });
+
+            document.querySelectorAll('.quick-search-tag').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    searchInput.value = tag.dataset.query;
+                    performSearch(tag.dataset.query);
+                });
+            });
+
+            // إغلاق قائمة البحث عند النقر خارجها
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target) && !e.target.classList.contains('quick-search-tag')) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            // تصفية المخالفات (Filter Tabs)
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-nile', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    btn.classList.add('bg-nile', 'text-white', 'shadow-sm');
+                    renderViolations(btn.dataset.filter);
+                });
+            });
+
+            // تبديل تبويبات التراخيص
+            document.querySelectorAll('.license-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.license-tab').forEach(t => {
+                        t.classList.remove('border-agri', 'bg-agri', 'text-white', 'shadow-md');
+                        t.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                    });
+                    tab.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                    tab.classList.add('border-agri', 'bg-agri', 'text-white', 'shadow-md');
+                    renderLicenseDetails(tab.dataset.license);
+                });
+            });
+
+            // تبويبات النافذة المنبثقة
+            document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTab = btn.dataset.tab;
+                    updateModalTabUI();
+                });
+            });
+
+            // إغلاق النافذة المنبثقة
+            document.getElementById('closeModalBtn').addEventListener('click', closeLawModal);
+            document.getElementById('closeModalFooterBtn').addEventListener('click', closeLawModal);
+            document.getElementById('modalBackdrop').addEventListener('click', closeLawModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLawModal();
+            });
+
+            // تفاعل الأسئلة الشائعة (Accordion)
+            document.getElementById('faqAccordion').addEventListener('click', (e) => {
+                const btn = e.target.closest('.faq-toggle');
+                if (!btn) return;
+                const answer = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-icon');
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+
+            // معالجة نموذج الاستشارة وتقديم توجيه ذكي فوري
+            document.getElementById('consultationForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('userName').value.trim();
+                const role = document.getElementById('userRole').value;
+                const type = document.getElementById('inquiryType').value;
+                const responseBox = document.getElementById('consultationResponse');
+
+                const guidanceMap = {
+                    pump: "بخصوص آلات الرفع: تنظمها المواد (38 - 49) من القانون. يُنصح بالتوجه إلى الإدارة العامة للري التابع لها زمام الأرض مع صورة الحيازة الزراعية وبيانات الطلمبة لاستخراج أو تجديد الرخصة لمدة 5 سنوات.",
+                    well: "بخصوص الآبار الجوفية: تنظمها المواد (60 - 73). يتطلب الأمر التقدم للإدارة العامة للمياه الجوفية بإحداثيات الموقع (GPS) وسند الملكية، مع الالتزام بنظم الري الحديث وتركيب عداد قياس تصرف.",
+                    violation: "بخصوص محاضر المخالفات: وفق الباب التاسع والعاشر، يُنصح بسرعة مراجعة الإدارة العامة للري المختصة لبحث إمكانية تصحيح الوضع أو التصالح الإداري قبل صدور قرار الإزالة على نفقة المخالف.",
+                    haram: "بخصوص حرم النيل والترع: تحدد المادة (5) والمادة (76) حدود المنطقة المحظورة والمقيدة. يُرجى مراجعة هندسة الري أو حماية النيل لمعاينة الموقع على الطبيعة وفق خرائط التهذيب المعتمدة.",
+                    general: "تم تسجيل استفسارك القانوني العام بنجاح. يمكنك أيضاً استخدام شريط البحث الذكي في أعلى الصفحة للوصول المباشر للمادة المرتبطة بحالتك."
+                };
+
+                responseBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-agri text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-agri-dark text-sm sm:text-base">تم استلام استفسارك بنجاح يا أستاذ/ة ${name} (${role})</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                                <strong>التوجيه القانوني المبدئي:</strong> ${guidanceMap[type]}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                responseBox.classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
